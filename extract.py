@@ -182,7 +182,9 @@ def collect():
                 css_texts.append(f.read())
     refs = css_refs(css_texts)
     for it in items:
-        it["ref"] = refs.get(it["base"])
+        # 只有图片/字体才按 css 里的相对引用路径存放；js/css 一律平铺，
+        # 与现有规则保持一致（css 之间的相互引用靠重定向规则解决）
+        it["ref"] = refs.get(it["base"]) if it["kind"] in ("images", "fonts") else None
     return resolve_targets(items)
 
 
@@ -222,9 +224,10 @@ def build_rule(it):
 
 
 def build_rules(items):
+    """源站 js/css/图片/字体 -> 资源服务器。"""
     rules, seen = [], set()
     for it in items:
-        if it["kind"] not in CODE_EXT.values() or it["url"] in seen:
+        if it["url"] in seen:
             continue
         seen.add(it["url"])
         rules.append(build_rule(it))
@@ -232,24 +235,91 @@ def build_rules(items):
 
 
 def load_preserved():
-    """保留 rules.json 里已有的非 js/css 规则（图片等手工维护的）。"""
+    """读取现有 rules.json（手工维护的规则会被保留）。"""
     if not os.path.exists(RULES_FILE):
         return []
     with open(RULES_FILE, "r", encoding="utf-8") as f:
-        old = json.load(f)
-    return [r for r in old.get("request", [])
-            if not r.get("condition", {}).get("urlPrefix", "")
-            .split("?", 1)[0].endswith((".js", ".css"))]
+        return json.load(f).get("request", [])
+
+
+def merge_rules(existing, generated):
+    """
+    按 condition.urlPrefix 合并：HAR 生成的规则覆盖同 URL 的旧规则（修正映射），
+    新 URL 追加到末尾，其余手工规则原样保留，不删任何东西。
+    """
+    index = {}
+    for i, r in enumerate(existing):
+        index.setdefault(r.get("condition", {}).get("urlPrefix"), i)
+    out = list(existing)
+    added, updated = [], []
+    for rule in generated:
+        url = rule["condition"]["urlPrefix"]
+        if url in index:
+            i = index[url]
+            if out[i] != rule:
+                updated.append((url, out[i].get("to"), rule["to"]))
+            out[i] = rule
+        else:
+            index[url] = len(out)
+            out.append(rule)
+            added.append(url)
+    return out, added, updated
+
+
+def prune_rules(rules):
+    """去掉「条件 == 目标」的空转规则（多为按已重定向请求生成的垃圾规则）。"""
+    keep, dropped = [], []
+    for r in rules:
+        url = r.get("condition", {}).get("urlPrefix", "")
+        if url and url == r.get("to"):
+            dropped.append(url)
+        else:
+            keep.append(r)
+    return keep, dropped
+
+
+def order_rules(merged, generated):
+    """HAR 生成的规则按抓取顺序排在前面，手工规则排在后面，保证输出稳定。"""
+    urls = {r["condition"]["urlPrefix"] for r in generated}
+    return ([r for r in merged if r.get("condition", {}).get("urlPrefix") in urls]
+            + [r for r in merged if r.get("condition", {}).get("urlPrefix") not in urls])
+
+
+def check_rules(rules):
+    """挑出有问题的规则：目标文件不存在 / 自映射 / 同 URL 重复。"""
+    missing, selfmap, dup = [], [], []
+    seen = set()
+    for r in rules:
+        url = r.get("condition", {}).get("urlPrefix", "")
+        to = r.get("to", "")
+        if url in seen:
+            dup.append(url)
+        seen.add(url)
+        if url and url == to:
+            selfmap.append(url)                       # 空转规则
+        if to.startswith(TARGET_DOMAIN + "/"):
+            rel = to[len(TARGET_DOMAIN) + 1:]
+            if not os.path.exists(local_path(rel)):
+                missing.append((url, rel))
+    return missing, selfmap, dup
 
 
 # ------------------------------------------------------ css 引用完整性检查
-def missing_refs():
+def missing_refs(rules):
+    """css 里 url() 引用的资源，看看本地有没有、有没有规则兜底。"""
     have = set()
     for d in ("js", "css", "images", "fonts"):
         for root, _, files in os.walk(local_path(d)):
             for fn in files:
                 have.add(os.path.relpath(os.path.join(root, fn), SCRIPT_DIR)
                          .replace("\\", "/"))
+    # 规则目标里存在的文件，也算“有”
+    covered = {}
+    for r in rules:
+        to = r.get("to", "")
+        if to.startswith(TARGET_DOMAIN + "/"):
+            covered[to[len(TARGET_DOMAIN) + 1:]] = r
+
     missing, external = set(), set()
     for rel in sorted(have):
         if not rel.endswith(".css"):
@@ -264,7 +334,13 @@ def missing_refs():
                 continue
             ref = ref.split("#")[0].split("?")[0]
             target = urlsplit(urljoin(TARGET_DOMAIN + "/css/", ref)).path.lstrip("/")
-            if target and target not in have:
+            if not target or target in have:
+                continue
+            hit = covered.get(target)
+            if hit is None:                               # 同名文件被规则指到别处也算覆盖
+                hit = next((r for t, r in covered.items()
+                            if t.rsplit("/", 1)[-1] == target.rsplit("/", 1)[-1]), None)
+            if hit is None:
                 missing.add(target)
     return sorted(missing), sorted(external)
 
@@ -290,15 +366,38 @@ def main():
             for g in sorted(group, key=lambda x: x["order"]):
                 print("       %-70s -> %s" % (g["url"], g["target"]))
 
+    existing = load_preserved()
+    generated = build_rules(items)
+    rules, added, updated = merge_rules(existing, generated)
+    if "--keep-all" not in sys.argv:
+        rules, dropped = prune_rules(rules)
+    else:
+        dropped = []
+    rules = order_rules(rules, generated)
     if not dry_run:
-        rules = build_rules(items) + load_preserved()
         with open(RULES_FILE, "w", encoding="utf-8") as f:
             json.dump({"request": rules, "sendHeader": [],
                        "receiveHeader": [], "receiveBody": []},
                       f, ensure_ascii=False, indent=2)
-        print("\n规则：%d 条 -> %s" % (len(rules), os.path.basename(RULES_FILE)))
+    print("\n规则：新增 %d 条，修正 %d 条，清理空转 %d 条，共 %d 条%s"
+          % (len(added), len(updated), len(dropped), len(rules),
+             "" if dry_run else " -> " + os.path.basename(RULES_FILE)))
+    for url, old_to, new_to in updated:
+        print("  [修正] %s\n         %s -> %s" % (url, old_to, new_to))
+    for url in added:
+        print("  [新增] %s" % url)
 
-    missing, external = missing_refs()
+    rule_missing, selfmap, dup = check_rules(rules)
+    if selfmap:
+        print("\n自映射规则（条件与目标都是资源服务器，等于空转）：%d 条" % len(selfmap))
+    if dup:
+        print("\n条件重复的规则：%s" % ", ".join(dup))
+    if rule_missing:
+        print("\n规则指向的资源服务器文件本地没有（上传前会 404）：")
+        for url, rel in rule_missing:
+            print("  %s  <- %s" % (rel, url))
+
+    missing, external = missing_refs(rules)
     if external:
         print("\nCSS 里写死的外链（不会走重定向，建议改成相对路径）：")
         for m in external:

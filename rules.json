@@ -441,11 +441,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "zh_CN.js",
+      "name": "jqGrid_zh_CN.js",
       "condition": {
         "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/plugins/jqGrid/lang/zh_CN.js"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/zh_CN.js",
+      "to": "https://fzjwxt-assets.hzchu.top/js/jqGrid_zh_CN.js",
       "encoding": "UTF-8"
     },
     {
@@ -539,11 +539,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "zh_CN-min.js",
+      "name": "validation_zh_CN-min.js",
       "condition": {
         "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/plugins/validation/lang/zh_CN-min.js"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/zh_CN-min.js",
+      "to": "https://fzjwxt-assets.hzchu.top/js/validation_zh_CN-min.js",
       "encoding": "UTF-8"
     },
     {
@@ -917,11 +917,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "index.js",
+      "name": "dynaForm_index.js",
       "condition": {
         "urlPrefix": "https://jwxt.gzhu.edu.cn/jwglxt/js/globalweb/comm/dynaForm/index.js"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/index.js",
+      "to": "https://fzjwxt-assets.hzchu.top/js/dynaForm_index.js",
       "encoding": "UTF-8"
     },
     {
@@ -945,11 +945,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "index.js",
+      "name": "explan_index.js",
       "condition": {
         "urlPrefix": "https://jwxt.gzhu.edu.cn/jwglxt/js/globalweb/comm/explan/index.js"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/index.js",
+      "to": "https://fzjwxt-assets.hzchu.top/js/explan_index.js",
       "encoding": "UTF-8"
     },
     {
@@ -1001,11 +1001,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "jquery.min.js",
+      "name": "logo_jw_w.png",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.min.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/images/logo/logo_jw_w.png"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.min.js",
+      "to": "https://fzjwxt-assets.hzchu.top/images/logo_jw_w.png",
       "encoding": "UTF-8"
     },
     {
@@ -1015,11 +1015,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "jquery-migrate.min.js",
+      "name": "user_logo.jpg",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery-migrate.min.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/images/user_logo.jpg"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery-migrate.min.js",
+      "to": "https://fzjwxt-assets.hzchu.top/images/user_logo.jpg",
       "encoding": "UTF-8"
     },
     {
@@ -1029,11 +1029,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "browse-judge.js",
+      "name": "ico2.png",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/browse-judge.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/images/ico2.png"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/browse-judge.js",
+      "to": "https://fzjwxt-assets.hzchu.top/images/ico2.png",
       "encoding": "UTF-8"
     },
     {
@@ -1043,11 +1043,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "jquery-ui-custom.contact-1.0.0.js",
+      "name": "ico_dian.gif",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery-ui-custom.contact-1.0.0.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/images/ico_dian.gif"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery-ui-custom.contact-1.0.0.js",
+      "to": "https://fzjwxt-assets.hzchu.top/images/ico_dian.gif",
       "encoding": "UTF-8"
     },
     {
@@ -1057,11 +1057,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "bootstrap.min.css",
+      "name": "mCSB_buttons.png",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/css/bootstrap.min.css"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/plugins/customscrollbar/images/mCSB_buttons.png"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/css/bootstrap.min.css",
+      "to": "https://fzjwxt-assets.hzchu.top/images/mCSB_buttons.png",
       "encoding": "UTF-8"
     },
     {
@@ -1071,11 +1071,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "error.css",
+      "name": "index_png.png",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/css/error.css"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/images/index_png.png"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/css/error.css",
+      "to": "https://fzjwxt-assets.hzchu.top/images/index_png.png",
       "encoding": "UTF-8"
     },
     {
@@ -1085,11 +1085,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "zftal-ui.css",
+      "name": "adv_filter_bg.gif",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/css/zftal-ui.css"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/jwglxt/js/plugins/searchbox/images/adv_filter_bg.gif"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/css/zftal-ui.css",
+      "to": "https://fzjwxt-assets.hzchu.top/images/adv_filter_bg.gif",
       "encoding": "UTF-8"
     },
     {
@@ -1099,11 +1099,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "bootstrap.min.js",
+      "name": "more--item_bg1.gif",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/bootstrap.min.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/jwglxt/js/plugins/searchbox/images/more--item_bg1.gif"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/bootstrap.min.js",
+      "to": "https://fzjwxt-assets.hzchu.top/images/more--item_bg1.gif",
       "encoding": "UTF-8"
     },
     {
@@ -1113,11 +1113,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "jquery.utils.contact-min.js",
+      "name": "more--item_btn1.gif",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.utils.contact-min.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/jwglxt/js/plugins/searchbox/images/more--item_btn1.gif"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.utils.contact-min.js",
+      "to": "https://fzjwxt-assets.hzchu.top/images/more--item_btn1.gif",
       "encoding": "UTF-8"
     },
     {
@@ -1127,11 +1127,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "jquery.plugins.contact-min.js",
+      "name": "updown_icons.png",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.plugins.contact-min.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/jwglxt/js/plugins/searchbox/images/updown_icons.png"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.plugins.contact-min.js",
+      "to": "https://fzjwxt-assets.hzchu.top/images/updown_icons.png",
       "encoding": "UTF-8"
     },
     {
@@ -1141,11 +1141,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "jquery.events.contact-min.js",
+      "name": "ico_data.png",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.events.contact-min.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/images/error/ico_data.png"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.events.contact-min.js",
+      "to": "https://fzjwxt-assets.hzchu.top/images/error/ico_data.png",
       "encoding": "UTF-8"
     },
     {
@@ -1155,11 +1155,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "jquery.extends.contact-min.js",
+      "name": "ico_tjxk.png",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.extends.contact-min.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/images/ico_tjxk.png"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.extends.contact-min.js",
+      "to": "https://fzjwxt-assets.hzchu.top/images/ico_tjxk.png",
       "encoding": "UTF-8"
     },
     {
@@ -1169,11 +1169,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "bootbox.css",
+      "name": "glyphicons-halflings-regular.woff2",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/css/bootbox.css"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/plugins/bootstrap/fonts/glyphicons-halflings-regular.woff2"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/css/bootbox.css",
+      "to": "https://fzjwxt-assets.hzchu.top/fonts/glyphicons-halflings-regular.woff2",
       "encoding": "UTF-8"
     },
     {
@@ -1183,11 +1183,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "bootbox.concat-min.js",
+      "name": "echarts.min.js",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/bootbox.concat-min.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/plugins/echarts/4.5.0/echarts.min.js"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/bootbox.concat-min.js",
+      "to": "https://fzjwxt-assets.hzchu.top/js/echarts.min.js",
       "encoding": "UTF-8"
     },
     {
@@ -1197,11 +1197,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "zh_CN.js",
+      "name": "echarts-wordcloud.min.js",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/zh_CN.js"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/plugins/echarts/4.5.0/echarts-wordcloud.min.js"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/js/zh_CN.js",
+      "to": "https://fzjwxt-assets.hzchu.top/js/echarts-wordcloud.min.js",
       "encoding": "UTF-8"
     },
     {
@@ -1211,445 +1211,11 @@
       "isFunction": false,
       "code": "",
       "forceRunner": "auto",
-      "name": "jquery.mCustomScrollbar.min.css",
+      "name": "ico_but74.png",
       "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/css/jquery.mCustomScrollbar.min.css"
+        "urlPrefix": "https://jwxt.gzhu.edu.cn/zftal-ui-v5-1.0.2/assets/images/jw_ico/ico_but74.png"
       },
-      "to": "https://fzjwxt-assets.hzchu.top/css/jquery.mCustomScrollbar.min.css",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.mCustomScrollbar.min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.mCustomScrollbar.min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.mCustomScrollbar.min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "chosen-min.css",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/css/chosen-min.css"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/css/chosen-min.css",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.choosen.concat-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.choosen.concat-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.choosen.concat-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "zh_CN-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/zh_CN-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/zh_CN-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.utils.pinyin.min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.utils.pinyin.min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.utils.pinyin.min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.zftal.contact-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.zftal.contact-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.zftal.contact-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.i18n-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.i18n-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.i18n-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "i18n-global_zh_CN.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/i18n-global_zh_CN.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/i18n-global_zh_CN.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.zftal_zh_CN-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.zftal_zh_CN-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.zftal_zh_CN-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.utils.strength.min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.utils.strength.min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.utils.strength.min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "device.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/device.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/device.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "file.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/file.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/file.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jwglxt-common_zh_CN.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jwglxt-common_zh_CN.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jwglxt-common_zh_CN.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "N253512_zh_CN.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/N253512_zh_CN.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/N253512_zh_CN.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.jqgrid.css",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/css/jquery.jqgrid.css"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/css/jquery.jqgrid.css",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.jqgrid.src-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.jqgrid.src-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.jqgrid.src-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.jqgrid.contact-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.jqgrid.contact-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.jqgrid.contact-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.jqgrid.settings.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.jqgrid.settings.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.jqgrid.settings.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.jqGrid-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.jqGrid-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.jqGrid-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.validate-min.css",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/css/jquery.validate-min.css"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/css/jquery.validate-min.css",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.validate-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.validate-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.validate-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.validate.contact-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.validate.contact-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.validate.contact-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.validate.methods.contact-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.validate.methods.contact-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.validate.methods.contact-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.searchbox-min.css",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/css/jquery.searchbox-min.css"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/css/jquery.searchbox-min.css",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.searchbox.contact-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.searchbox.contact-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.searchbox.contact-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.searchbox.contact-zh_CN.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.searchbox.contact-zh_CN.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.searchbox.contact-zh_CN.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "zzxkYzb.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/zzxkYzb.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/zzxkYzb.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery-scrolltofixed-min.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery-scrolltofixed-min.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery-scrolltofixed-min.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "tagTree.css",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/css/tagTree.css"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/css/tagTree.css",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "tagtree.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/tagtree.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/tagtree.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "tagtreeBusiness.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/tagtreeBusiness.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/tagtreeBusiness.js",
+      "to": "https://fzjwxt-assets.hzchu.top/images/ico_but74.png",
       "encoding": "UTF-8"
     },
     {
@@ -1664,48 +1230,6 @@
         "urlPrefix": "https://fzjwxt-assets.hzchu.top/fonts/font-awesome-4.2.0_ie7/4.2.0/css/font-awesome.min.css"
       },
       "to": "https://fzjwxt-assets.hzchu.top/css/font-awesome.min.css",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "zzxkYzbZy.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/zzxkYzbZy.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/zzxkYzbZy.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "jquery.dragsort.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/jquery.dragsort.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/jquery.dragsort.js",
-      "encoding": "UTF-8"
-    },
-    {
-      "enable": true,
-      "group": "教务系统",
-      "ruleType": "redirect",
-      "isFunction": false,
-      "code": "",
-      "forceRunner": "auto",
-      "name": "zzxkYzbChoosedZy.js",
-      "condition": {
-        "urlPrefix": "https://fzjwxt-assets.hzchu.top/js/zzxkYzbChoosedZy.js"
-      },
-      "to": "https://fzjwxt-assets.hzchu.top/js/zzxkYzbChoosedZy.js",
       "encoding": "UTF-8"
     }
   ],
