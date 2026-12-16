@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-从 HAR 文件中提取静态资源到 assets/ 目录，并重新生成 rules.json。
+从 HAR 文件中提取 js / css 到 assets/ 目录，并重新生成 rules.json。
+
+只处理 js / css —— 图片和字体不再从 HAR 里捞，全部走手工维护的
+rules.manual.json（css 里 url() 引用的图标、字体很多从没被浏览器请求过，
+HAR 里根本没有，靠自动抓取补不齐）。
 
 规则：
   * 只以源站（jwxt.gzhu.edu.cn）的请求为准，fzjwxt-assets.hzchu.top 的响应仅作参照；
-  * js / css / 图片 / 字体按 basename 落到 assets/<类型>/ 下；
-  * 若某个 css 用相对路径引用了它（如 zftal-ui.css 里 @import 的 font-awesome、
-    error/ico_data.png 等），则按引用路径存放，保证浏览器能直接取到；
+  * js / css 按 basename 平铺落到 assets/js/、assets/css/ 下；
   * 同名但内容不同的文件（如两个 index.js、bootbox 与 jqGrid 的 zh_CN.js）会自动
     加目录前缀区分；已经在用的那个保持原名，避免线上映射失效。
 
@@ -26,11 +28,11 @@ from urllib.parse import urlsplit, urljoin
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 HAR_DIR = os.path.dirname(SCRIPT_DIR)
 RULES_FILE = os.path.join(SCRIPT_DIR, "rules.json")
+MANUAL_RULES_FILE = os.path.join(SCRIPT_DIR, "rules.manual.json")
 GROUP_NAME = "教务系统"
 TARGET_DOMAIN = "https://fzjwxt-assets.hzchu.top"
 ASSET_HOST = "fzjwxt-assets.hzchu.top"      # 资源服务器自身域名，不作为规则来源
 CODE_EXT = {".js": "js", ".css": "css"}
-SKIP_EXT = {".html", ".htm", ".json", ".ico", ".map", ""}
 GENERIC_DIRS = {"lang", "css", "js", "images", "img", "fonts", "font",
                 "plugins", "assets", "static", "dist", "src", "comm"}
 
@@ -71,33 +73,16 @@ def entry_body(entry):
 
 
 def kind_of(path):
-    ext = os.path.splitext(path)[1].lower()
-    if ext in CODE_EXT:
-        return CODE_EXT[ext]
-    if ext in SKIP_EXT:
-        return None
-    parts = [p for p in path.split("/") if p]
-    for anchor in ("images", "fonts"):
-        if anchor in parts:
-            return anchor
-    return None
+    """URL 路径 -> assets 下的子目录；只认 js / css，其余一律不处理。"""
+    return CODE_EXT.get(os.path.splitext(path)[1].lower())
 
 
-# ------------------------------------------------- css 里 url() 的引用路径
-def css_refs(css_texts):
-    """basename -> 浏览器在资源服务器上实际请求的路径。"""
-    refs = {}
-    for text in css_texts:
-        for ref in re.findall(r'url\((?:"|\')?([^)"\']+)', text):
-            if ref.startswith("data:"):
-                continue
-            ref = ref.split("#")[0].split("?")[0]
-            full = urljoin(TARGET_DOMAIN + "/css/", ref)
-            rel = urlsplit(full).path.lstrip("/")
-            if not rel or rel.startswith(("images/", "fonts/", "css/")):
-                base = rel.rsplit("/", 1)[-1]
-                refs.setdefault(base, rel)
-    return refs
+# ------------------------------------------------------------ 手工规则文件
+def load_json(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f).get("request", [])
 
 
 # ------------------------------------------------------------ 命名与去冲突
@@ -127,9 +112,8 @@ def resolve_targets(items):
         group.sort(key=lambda g: g["order"])
         if len({md5(g["data"]) for g in group}) == 1:      # 内容一致，共用
             for g in group:
-                rel = g["ref"] or "%s/%s" % (g["kind"], base)
-                g["target"] = rel
-                taken.setdefault(rel, g)
+                g["target"] = "%s/%s" % (g["kind"], base)
+                taken.setdefault(g["target"], g)
             continue
 
         # 同名不同内容：已经部署过的那个保持原名，其余加目录前缀
@@ -141,7 +125,7 @@ def resolve_targets(items):
                 break
         for g in group:
             if g is keeper:
-                rel = g["ref"] or "%s/%s" % (g["kind"], base)
+                rel = "%s/%s" % (g["kind"], base)
             else:
                 name = unique_name(ancestors(g["url"]), base,
                                    set(taken) | {x["target"] for x in group if "target" in x})
@@ -175,16 +159,6 @@ def collect():
         items.append({"har": har_name, "url": clean, "kind": kind,
                       "base": base, "data": data, "order": len(items)})
 
-    css_texts = [i["data"].decode("utf-8", "ignore") for i in items if i["kind"] == "css"]
-    for root, _, files in os.walk(local_path("css")):
-        for fn in files:
-            with open(os.path.join(root, fn), "r", encoding="utf-8", errors="ignore") as f:
-                css_texts.append(f.read())
-    refs = css_refs(css_texts)
-    for it in items:
-        # 只有图片/字体才按 css 里的相对引用路径存放；js/css 一律平铺，
-        # 与现有规则保持一致（css 之间的相互引用靠重定向规则解决）
-        it["ref"] = refs.get(it["base"]) if it["kind"] in ("images", "fonts") else None
     return resolve_targets(items)
 
 
@@ -235,11 +209,8 @@ def build_rules(items):
 
 
 def load_preserved():
-    """读取现有 rules.json（手工维护的规则会被保留）。"""
-    if not os.path.exists(RULES_FILE):
-        return []
-    with open(RULES_FILE, "r", encoding="utf-8") as f:
-        return json.load(f).get("request", [])
+    """读取现有 rules.json。手工规则在 rules.manual.json 里，本脚本不碰。"""
+    return load_json(RULES_FILE)
 
 
 def merge_rules(existing, generated):
@@ -305,7 +276,7 @@ def check_rules(rules):
 
 
 # ------------------------------------------------------ css 引用完整性检查
-def missing_refs(rules):
+def missing_refs(rules, manual_rules):
     """css 里 url() 引用的资源，看看本地有没有、有没有规则兜底。"""
     have = set()
     for d in ("js", "css", "images", "fonts"):
@@ -313,9 +284,9 @@ def missing_refs(rules):
             for fn in files:
                 have.add(os.path.relpath(os.path.join(root, fn), SCRIPT_DIR)
                          .replace("\\", "/"))
-    # 规则目标里存在的文件，也算“有”
+    # 两个规则文件里的目标都算覆盖
     covered = {}
-    for r in rules:
+    for r in list(rules) + list(manual_rules):
         to = r.get("to", "")
         if to.startswith(TARGET_DOMAIN + "/"):
             covered[to[len(TARGET_DOMAIN) + 1:]] = r
@@ -350,7 +321,9 @@ def main():
     items = collect()
     created, updated, unchanged = write_files(items, dry_run)
 
-    print("扫描 HAR：%d 个静态资源" % len(items))
+    manual = load_json(MANUAL_RULES_FILE)
+    print("扫描 HAR：%d 个 js/css（图片字体不走这里，见 %s 的 %d 条手工规则）"
+          % (len(items), os.path.basename(MANUAL_RULES_FILE), len(manual)))
     for rel in created:
         print("  [新增] %s" % rel)
     for rel in updated:
@@ -387,23 +360,26 @@ def main():
     for url in added:
         print("  [新增] %s" % url)
 
-    rule_missing, selfmap, dup = check_rules(rules)
-    if selfmap:
-        print("\n自映射规则（条件与目标都是资源服务器，等于空转）：%d 条" % len(selfmap))
-    if dup:
-        print("\n条件重复的规则：%s" % ", ".join(dup))
-    if rule_missing:
-        print("\n规则指向的资源服务器文件本地没有（上传前会 404）：")
-        for url, rel in rule_missing:
-            print("  %s  <- %s" % (rel, url))
+    for label, group in (("rules.json", rules), ("rules.manual.json", manual)):
+        rule_missing, selfmap, dup = check_rules(group)
+        if selfmap:
+            print("\n%s 自映射规则（条件与目标都是资源服务器，等于空转）：%d 条"
+                  % (label, len(selfmap)))
+        if dup:
+            print("\n%s 条件重复的规则：%s" % (label, ", ".join(dup)))
+        if rule_missing:
+            print("\n%s 指向的资源服务器文件本地没有（上传前会 404）：" % label)
+            for url, rel in rule_missing:
+                print("  %s  <- %s" % (rel, url))
 
-    missing, external = missing_refs(rules)
+    missing, external = missing_refs(rules, manual)
     if external:
         print("\nCSS 里写死的外链（不会走重定向，建议改成相对路径）：")
         for m in external:
             print("  %s" % m)
     if missing:
-        print("\nCSS 引用但 assets/ 里仍没有（HAR 中也没抓到，需要从原站补）：")
+        print("\nCSS 引用但 assets/ 里仍没有（需要从原站手工补，并登记到 %s）："
+              % os.path.basename(MANUAL_RULES_FILE))
         for m in missing:
             print("  %s" % m)
 
